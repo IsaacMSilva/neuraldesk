@@ -4,6 +4,8 @@ Um espaço de trabalho para conversar com o Claude sobre os seus próprios docum
 
 Projeto de portfólio de **Isaac Mangelli Silva**.
 
+**Ver online:** https://neuraldesk-jet.vercel.app (crie uma conta; o chat fica desativado até o dono configurar a chave da API)
+
 > **Aviso sobre o chat:** a conversa usa a API oficial da Anthropic, que é **paga por uso** e exige uma chave (`ANTHROPIC_API_KEY`). **Sem a chave, o chat fica desativado** com uma explicação na tela; projetos, documentos, busca, biblioteca de prompts e a página de uso continuam funcionando. Não há nenhuma resposta de IA simulada no app.
 
 ![Tela de login com um exemplo de resposta e notas na margem](docs/login.png)
