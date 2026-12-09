@@ -1,0 +1,13 @@
+.view { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.scroll { flex: 1; overflow-y: auto; container-type: inline-size; min-height: 0; }
+.col { padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem; max-width: calc(var(--measure) + 2 * 3rem); margin: 0 auto; }
+@container (min-width: 62rem) { .col { max-width: calc(var(--measure) + 17rem + 2.75rem + 2 * 3rem); } }
+.head { margin-bottom: 2rem; display: flex; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; max-width: var(--measure); }
+.crumb { font-size: 0.8125rem; color: var(--graphite); width: 100%; margin-bottom: -0.4rem; }
+.title { flex: 1; min-width: 12rem; font-size: 1.6rem; overflow-wrap: anywhere; }
+.titleInput { font-family: var(--font-serif); font-size: 1.4rem; }
+.tools { display: flex; gap: 0.25rem; }
+.dock { padding: 0.5rem clamp(1rem, 4vw, 3rem) 0.9rem; background: linear-gradient(var(--paper), var(--paper)); border-top: 1px solid var(--line); display: flex; justify-content: center; }
+.dock > div { width: 100%; max-width: var(--measure); }
+.banner { max-width: var(--measure); }
+.empty { font-family: var(--font-serif); color: var(--graphite); max-width: var(--measure); }

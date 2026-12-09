@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+      - name: Tipos
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Build
+        run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build da imagem
+        run: docker build -t neuraldesk:ci .
+      - name: Teste de fumaça
+        run: |
+          docker run -d --name neuraldesk -p 3000:3000 neuraldesk:ci
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:3000/api/health && break
+            sleep 1
+          done
+          curl -fs http://localhost:3000/api/health
+          curl -fs http://localhost:3000/login | grep -q 'NeuralDesk'
+          docker rm -f neuraldesk

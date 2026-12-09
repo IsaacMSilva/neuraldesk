@@ -1,0 +1,54 @@
+.split { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(23rem, 0.65fr); }
+.left { padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 5rem); border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 3.5vw, 3rem); }
+.brand { font-family: var(--font-serif); font-size: 1.5rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 0.6rem; }
+.brand svg { color: var(--pen); }
+.headline { font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.3rem, 4.2vw, 4rem); line-height: 1.06; letter-spacing: -0.02em; margin: 0; max-width: 17ch; }
+
+/* O marca-texto cresce da esquerda para a direita (preenchimento sólido, sem degradê decorativo). */
+.hl, .mark { background-image: linear-gradient(var(--marker-soft), var(--marker-soft)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 100%; color: inherit; padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 2px; }
+.hl { background-size: 0% 100%; }
+.hl[data-on] { background-size: 100% 100%; transition: background-size 1.1s ease-out 0.5s; }
+.mark { background-size: 0% 100%; transition: background-size 0.9s ease-out 0.15s; }
+.note[data-on] .mark { background-size: 100% 100%; }
+
+.sample { background: var(--sheet); border: 1px solid var(--line); padding: clamp(1.5rem, 3vw, 2.5rem); position: relative; max-width: 58rem; }
+.sampleLabel { position: absolute; top: -0.75rem; left: 1.5rem; background: var(--paper); padding: 0 0.5rem; font-size: 0.8125rem; color: var(--graphite); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; }
+.sample[data-init] .answer, .sample[data-init] .notes { visibility: hidden; }
+.q { border-left: 2px solid var(--line); padding-left: 0.85rem; font-size: 0.9375rem; color: var(--graphite); margin: 0 0 1.4rem; }
+.answer { font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.65; min-height: 9.5em; }
+.cite { font-family: var(--font-sans); font-size: 0.72rem; color: #1c2127; vertical-align: super; font-weight: 600; background: var(--marker); padding: 0.05rem 0.32rem; margin: 0 0.1rem; border-radius: 3px; line-height: 1; }
+.cite[data-new] { animation: pop 0.35s ease-out; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.caret { display: inline-block; width: 0.5ch; height: 1.05em; background: var(--pen); vertical-align: text-bottom; margin-left: 1px; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+.notes { display: flex; flex-direction: column; gap: 1.1rem; font-size: 0.8125rem; line-height: 1.5; color: var(--graphite); padding-top: 3.4rem; }
+.note { opacity: 0; transform: translateX(8px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; border-left: 3px solid var(--marker); padding-left: 0.7rem; }
+.note[data-on] { opacity: 1; transform: none; }
+.note b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.2rem; overflow-wrap: anywhere; }
+
+.right { display: flex; align-items: center; justify-content: center; padding: 2rem clamp(1.25rem, 4vw, 3.5rem); }
+.formWrap { width: 100%; max-width: 24rem; }
+.formWrap h1 { margin-bottom: 0.4rem; }
+.formWrap > p { color: var(--graphite); margin-bottom: 1.5rem; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.switch { margin-top: 1.25rem; font-size: 0.875rem; color: var(--graphite); }
+.submit { width: 100%; padding: 0.65rem; margin-top: 0.25rem; }
+
+@media (max-width: 62rem) {
+  .split { grid-template-columns: 1fr; }
+  .left { border-right: 0; border-bottom: 1px solid var(--line); padding-block: 1.75rem; gap: 1.25rem; }
+  .headline { font-size: clamp(1.9rem, 6vw, 2.6rem); max-width: 22ch; }
+  .sample { max-width: 40rem; }
+}
+@media (max-width: 40rem) {
+  .sample { display: none; }
+  .right { padding-block: 1.5rem 2.5rem; }
+}
+@media (max-width: 52rem) { .grid { grid-template-columns: 1fr; } .notes { padding-top: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hl, .mark { background-size: 100% 100%; transition: none; }
+  .note { opacity: 1; transform: none; transition: none; }
+}

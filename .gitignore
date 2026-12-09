@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+data/
+*.tsbuildinfo
+next-env.d.ts
+# Segredos: .env, .env.local etc. Só o exemplo vai para o Git.
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

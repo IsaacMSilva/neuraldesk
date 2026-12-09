@@ -1,0 +1,26 @@
+/* Coluna de leitura: a resposta é uma página tipografada, não um balão de chat. */
+.prose { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.62; max-width: var(--measure); overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 0.9em; }
+.prose h1, .prose h2, .prose h3, .prose h4 { margin: 1.4em 0 0.5em; }
+.prose h1 { font-size: 1.5rem; }
+.prose h2 { font-size: 1.28rem; }
+.prose h3, .prose h4 { font-size: 1.1rem; }
+.prose ul, .prose ol { margin: 0 0 0.9em; padding-left: 1.4em; }
+.prose li { margin: 0.2em 0; }
+.prose blockquote { margin: 0 0 0.9em; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--graphite); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
+.prose code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.85em; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose a { color: var(--pen); }
+.tableWrap { overflow-x: auto; margin-bottom: 0.9em; }
+.prose table { border-collapse: collapse; font-family: var(--font-sans); font-size: 0.875rem; min-width: 60%; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
+.prose th { background: color-mix(in srgb, var(--line) 35%, transparent); }
+
+.codeblock { position: relative; margin: 0 0 0.9em; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
+.codeblock pre { margin: 0; padding: 0.8rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+.codeblock pre code { background: none; padding: 0; font-size: inherit; }
+.copy { position: absolute; top: 0.35rem; right: 0.35rem; opacity: 0.85; }
+
+.cite { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; line-height: 1; border: 0; background: var(--marker-soft); color: var(--ink); padding: 0.12rem 0.32rem; margin: 0 0.1rem; border-radius: 3px; cursor: pointer; vertical-align: super; }
+.cite:hover, .cite[data-active] { background: var(--marker); }

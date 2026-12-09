@@ -1,0 +1,25 @@
+services:
+  neuraldesk:
+    build: .
+    image: neuraldesk:latest
+    ports:
+      - "3000:3000"
+    environment:
+      # Chave da API do Claude (opcional: sem ela o chat fica desativado).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Origem pela qual o navegador acessa o app (proteção contra CSRF).
+      APP_ORIGINS: ${APP_ORIGINS:-http://localhost:3000}
+      # Com HTTPS deixe "true". Para testar em http://localhost, "false".
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      USER_DAILY_TOKENS: ${USER_DAILY_TOKENS:-150000}
+      GLOBAL_DAILY_TOKENS: ${GLOBAL_DAILY_TOKENS:-2000000}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-4096}
+      # Opcional: Postgres externo. Vazio = banco embutido (PGlite) no volume neuraldesk-data.
+      DATABASE_URL: ${DATABASE_URL:-}
+    volumes:
+      - neuraldesk-data:/data
+    restart: unless-stopped
+
+volumes:
+  neuraldesk-data:
